@@ -1,0 +1,20 @@
+/* Legal pages rendered from legal/*.md */
+
+.legal {
+  padding-bottom: var(--space-6);
+}
+
+.legal .prose {
+  font-size: 1.125rem;
+}
+
+.prose.legal-text h2 {
+  margin-top: 2.5rem;
+  font-size: 1.375rem;
+}
+
+.prose.legal-text > p:first-child {
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}

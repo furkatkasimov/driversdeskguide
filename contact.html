@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @head-common -->
+    <title>Contact | The Driver’s Desk</title>
+    <meta name="description" content="Contact The Driver’s Desk with a question about a guide, an error report, an advertising question or a privacy request.">
+    <link rel="canonical" href="%VITE_SITE_URL%/contact">
+    <meta property="og:title" content="Contact The Driver’s Desk">
+    <meta property="og:description" content="Contact The Driver’s Desk with a question about a guide, an error report, an advertising question or a privacy request.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="%VITE_SITE_URL%/contact">
+    <script type="module" src="/src/contact.ts"></script>
+  </head>
+  <body>
+    <!-- @header -->
+    <main id="main">
+      <div class="page-head container-text">
+        <p class="label label-accent">Contact</p>
+        <h1>Contact Us</h1>
+        <p class="page-head__dek">Questions about a guide, an error to report, or a privacy request. We read every message.</p>
+      </div>
+      <div class="container-text prose">
+        <form class="contact-form" data-contact-form novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="name-error">
+            <p class="field__error" id="name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <p class="field__hint" id="email-hint">We’ll only use it to reply to you.</p>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-error">
+            <p class="field__error" id="email-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic" required aria-describedby="topic-error">
+              <option value="">Choose a topic</option>
+              <option value="question">Question about a guide</option>
+              <option value="problem">Report a problem</option>
+              <option value="advertising">Advertising</option>
+              <option value="privacy">Privacy request</option>
+              <option value="other">Something else</option>
+            </select>
+            <p class="field__error" id="topic-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required minlength="10" maxlength="2000" aria-describedby="message-error"></textarea>
+            <p class="field__error" id="message-error" hidden></p>
+          </div>
+          <div class="trap" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
+          <button class="button" type="submit">Send message</button>
+        </form>
+        <section class="note-box contact-aside" aria-labelledby="before-you-write">
+          <h2 id="before-you-write">Before you write</h2>
+          <p>We can’t answer questions about a specific policy, claim or quote. For those, contact your insurer or agent. Please don’t send policy numbers, payment details or other sensitive information through this form.</p>
+        </section>
+      </div>
+    </main>
+    <!-- @footer -->
+  </body>
+</html>
