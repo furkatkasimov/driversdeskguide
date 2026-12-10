@@ -11,8 +11,6 @@ interface ImportMetaEnv {
   readonly VITE_LEAD_UTM_SOURCE: string;
   /** utm_medium added to every lead form link. */
   readonly VITE_LEAD_UTM_MEDIUM: string;
-  /** Endpoint the contact form posts JSON to. Empty means the form is not connected yet. */
-  readonly VITE_CONTACT_ENDPOINT: string;
 }
 
 interface ImportMeta {

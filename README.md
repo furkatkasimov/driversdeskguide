@@ -1,6 +1,6 @@
 # The Driver’s Desk (driversdeskguide.com)
 
-A static marketing site of plain-English car insurance guides, published by InsureMatch.ai. Six advertorial guides each link to the InsureMatch.ai lead capture form, with supporting pages (How It Works, About Us, FAQ, Contact) and legal pages (Advertising Disclosure, Terms of Use, Privacy Policy).
+A static marketing site of plain-English car insurance guides, published by InsureMatch.ai. Six advertorial guides each link to the InsureMatch.ai lead capture form, with supporting pages (How It Works, About Us, FAQ) and legal pages (Advertising Disclosure, Terms of Use, Privacy Policy).
 
 Built with Vite 8, plain HTML, hand-written CSS and TypeScript. Deployed to Cloudflare Workers as static assets. There is no server code.
 
@@ -18,7 +18,6 @@ Built with Vite 8, plain HTML, hand-written CSS and TypeScript. Deployed to Clou
 | How It Works | `/how-it-works` | `how-it-works.html` | `src/info.ts` | |
 | About Us | `/about-us` | `about-us.html` | `src/info.ts` | |
 | FAQ | `/faq` | `faq.html` | `src/info.ts` | |
-| Contact | `/contact` | `contact.html` | `src/contact.ts` | |
 | Advertising Disclosure | `/advertising-disclosure` | `advertising-disclosure.html` | `src/legal.ts` | `legal/advertising-disclosure.md` |
 | Terms of Use | `/terms-of-use` | `terms-of-use.html` | `src/legal.ts` | `legal/terms-of-use.md` |
 | Privacy Policy | `/privacy-policy` | `privacy-policy.html` | `src/legal.ts` | `legal/privacy-policy.md` |
@@ -93,38 +92,16 @@ Values the browser needs are read from `import.meta.env` (typed in `src/env.d.ts
 | `VITE_LEAD_CUID` | `b0985f2e-d0a9-4829-bcc3-41ed96a1e45f` | `b0985f2e-d0a9-4829-bcc3-41ed96a1e45f` | `cuid` on every lead link |
 | `VITE_LEAD_UTM_SOURCE` | `liveintent` | `liveintent` | `utm_source` on every lead link |
 | `VITE_LEAD_UTM_MEDIUM` | `cpc` | `cpc` | `utm_medium` on every lead link |
-| `VITE_CONTACT_ENDPOINT` | empty | empty (set before launch) | Contact form submit address |
-
-### Contact form endpoint
-
-The contact form (`contact.html`, `src/contact-form/contact-form.ts`) validates in the browser and then sends:
-
-```
-POST {VITE_CONTACT_ENDPOINT}
-Content-Type: application/json
-Accept: application/json
-
-{
-  "name": "Jane Driver",
-  "email": "jane@example.com",
-  "topic": "question" | "problem" | "advertising" | "privacy" | "other",
-  "message": "10 to 2,000 characters",
-  "page": "/contact"
-}
-```
-
-Any 2xx response counts as success and clears the form. Any other response, or a network error, shows an error message and keeps what the visitor typed. The endpoint must allow cross-origin `POST` requests from `https://driversdeskguide.com` (CORS). While `VITE_CONTACT_ENDPOINT` is empty, the form tells visitors it isn’t accepting messages yet. A hidden `website` field catches simple spam bots: if it is filled in, nothing is sent.
 
 ## Project layout
 
 ```
 index.html, <page-name>.html, 404.html   one file per page, served at /<page-name>
 legal/*.md                               legal text, rendered at build time
-src/<entry>.ts                           entry scripts (home, guide, info, contact, legal)
+src/<entry>.ts                           entry scripts (home, guide, info, legal)
 src/site/site.ts                         shared start-up: current-page links, footer year, visit parameters
 src/lead-link/lead-link.ts               lead form links and visitor parameters
 src/sticky-cta/sticky-cta.ts             bottom call-to-action bar on guides
-src/contact-form/contact-form.ts         contact form validation and submission
 src/styles/base.css                      design tokens (:root), header, footer, buttons, typography
 src/styles/<page>.css                    page styles, imported from the entry script
 src/partials/*.html                      shared markup (see below)
@@ -163,8 +140,16 @@ All legal pages use Markdown. Partials can use `%VITE_*%` values.
 
 ## Before launch
 
-- Fill in the bracketed placeholders in `legal/terms-of-use.md` and `legal/privacy-policy.md`: `[LEGAL ENTITY NAME]` and `[STATE]`. Have the legal pages and the advertising disclosure reviewed by a lawyer.
-- Set `VITE_CONTACT_ENDPOINT` in `.env.production`.
+The site is operated by Prime Intent LLC. Fill in these placeholders (search the project for the bracketed text):
+
+| Placeholder | Where | What to enter |
+|---|---|---|
+| `[STATE]` | `legal/terms-of-use.md` (Governing law) | The state whose law governs the terms |
+| `[CONTACT EMAIL]` | `legal/privacy-policy.md`, `legal/terms-of-use.md`, `legal/advertising-disclosure.md`, `about-us.html`, `faq.html` | The public email address for questions and privacy requests |
+
+Also:
+
+- Have the legal pages and the advertising disclosure reviewed by a lawyer.
 - Analytics, tag managers and tracking pixels are added after handover. Update the privacy policy when they are.
 
 ## Cloudflare deployment

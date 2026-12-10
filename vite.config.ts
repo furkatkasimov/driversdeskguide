@@ -14,7 +14,6 @@ const pages = [
   'how-it-works',
   'about-us',
   'faq',
-  'contact',
   'advertising-disclosure',
   'terms-of-use',
   'privacy-policy',

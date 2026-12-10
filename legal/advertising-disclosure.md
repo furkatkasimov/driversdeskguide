@@ -22,4 +22,4 @@ Our guides explain general practice in the US car insurance market. They are not
 
 ## Questions
 
-If you have a question about this disclosure, please [contact us](/contact).
+If you have a question about this disclosure, email us at [CONTACT EMAIL].

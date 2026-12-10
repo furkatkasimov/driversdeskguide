@@ -2,13 +2,11 @@ Last updated: December 10, 2026
 
 ## Who we are
 
-This policy explains how driversdeskguide.com (“The Driver’s Desk”, the “site”), published by [LEGAL ENTITY NAME], doing business as InsureMatch.ai (“we”, “us”), handles information. It covers this site only.
+This policy explains how driversdeskguide.com (“The Driver’s Desk”, the “site”), operated by Prime Intent LLC (“we”, “us”), handles information. It covers this site only.
 
-## Information you send us
+## Information you give us
 
-The only personal information this site asks for is what you enter in our [contact form](/contact): your name, email address, the topic you choose and your message. We use it to read and reply to your message, and we keep it only as long as we need it for that purpose or as the law requires.
-
-We don’t sell the information you send through the contact form.
+This site doesn’t have forms and doesn’t ask you for personal information. If you email us at [CONTACT EMAIL], we use your email address and message only to reply to you, and we keep them only as long as we need them for that purpose or as the law requires. We don’t sell this information.
 
 ## Information collected automatically
 
@@ -35,7 +33,7 @@ We share personal information only with service providers who help us run the si
 
 ## Your choices and rights
 
-Depending on where you live, you may have the right to ask what personal information we hold about you, to correct it or to delete it. To make a request, use our [contact form](/contact) and choose “Privacy request”. We may need to confirm your identity before we act on a request.
+Depending on where you live, you may have the right to ask what personal information we hold about you, to correct it or to delete it. To make a request, email us at [CONTACT EMAIL]. We may need to confirm your identity before we act on a request.
 
 ## Children
 
@@ -47,4 +45,4 @@ We may update this policy from time to time. The date at the top of this page sh
 
 ## Contact
 
-Questions about this policy? Please [contact us](/contact).
+Questions about this policy? Email us at [CONTACT EMAIL].
