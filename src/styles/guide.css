@@ -1,26 +1,26 @@
 /* Guide (advertorial) pages */
 
 .guide-head {
-  padding-block: var(--space-7) var(--space-6);
+  padding-block: var(--space-6) var(--space-5);
   text-align: center;
 }
 
 .guide-head h1 {
-  margin: var(--space-4) 0 var(--space-4);
+  margin: var(--space-3) 0 var(--space-4);
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5.6vw, 3.625rem);
+  font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.06;
 }
 
 .guide-head__dek {
-  max-width: 42.5rem;
+  max-width: 44rem;
   margin: 0 auto var(--space-5);
   color: var(--color-ink-soft);
   font-family: var(--font-body);
-  font-size: 1.375rem;
+  font-size: 1.5rem;
   font-style: italic;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .byline {
@@ -29,9 +29,9 @@
   justify-content: center;
   align-items: center;
   gap: var(--space-2) var(--space-5);
-  margin: 0;
+  margin: var(--space-5) 0 0;
   color: var(--color-muted);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .byline__author {
@@ -42,15 +42,92 @@
 .tag {
   padding: 0.1875rem 0.5rem;
   border: 1px solid var(--color-rule-strong);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* ZIP code panel: the first call to action, right under the headline */
+.cta-panel {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-5);
+  background: var(--color-white);
+  border: 2px solid var(--color-cta);
+  border-radius: var(--radius-1);
+  text-align: left;
+}
+
+.cta-panel__title {
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.cta-panel__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.cta-panel__field {
+  flex: 1 1 11rem;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.cta-panel__field label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.cta-panel__field input {
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-rule-strong);
+  border-radius: var(--radius-1);
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.cta-panel__field input:focus-visible {
+  border-color: var(--color-cta);
+}
+
+.cta-panel__field input[aria-invalid='true'] {
+  border-color: var(--color-accent);
+}
+
+.cta-panel__row .button-cta {
+  flex: 1 1 14rem;
+  align-self: end;
+}
+
+.cta-panel__error {
+  margin: var(--space-2) 0 0;
+  color: var(--color-accent);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.cta-panel__note {
+  margin: var(--space-3) 0 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
 }
 
 .guide-hero {
   max-width: var(--width-wide);
-  margin: 0 auto var(--space-7);
+  margin: var(--space-6) auto var(--space-6);
   padding-inline: var(--gutter);
 }
 
@@ -63,13 +140,13 @@
 .guide-hero figcaption {
   margin-top: var(--space-2);
   color: var(--color-muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
   text-align: right;
 }
 
 .takeaways {
-  margin: 0 0 var(--space-7);
+  margin: 0 0 var(--space-6);
   padding: var(--space-5) 0 var(--space-2);
   border-top: 2px solid var(--color-ink);
   border-bottom: 1px solid var(--color-rule);
@@ -88,7 +165,7 @@
   margin-bottom: var(--space-2);
   color: var(--color-ink-body);
   font-family: var(--font-body);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   line-height: 1.5;
 }
 
@@ -97,7 +174,7 @@
   padding: 0.5rem 0.75rem 0 0;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: 5.375rem;
+  font-size: 5.75rem;
   line-height: 0.8;
 }
 
@@ -113,62 +190,64 @@
   margin: 0;
   color: var(--color-ink);
   font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-size: clamp(1.5rem, 3.2vw, 1.875rem);
   font-style: italic;
   line-height: 1.35;
 }
 
+/* Calls to action inside the article */
 .inline-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
   margin: var(--space-6) 0 var(--space-7);
-  padding: var(--space-5) var(--space-5);
-  background: var(--color-paper-deep);
-  border-top: 1px solid var(--color-ink);
-  border-bottom: 1px solid var(--color-ink);
+  padding: var(--space-5);
+  background: var(--color-cta-tint);
+  border-left: 6px solid var(--color-cta);
+  border-radius: var(--radius-1);
 }
 
-.inline-cta__text {
-  flex: 1 1 17rem;
-}
-
-.prose .inline-cta__text p {
-  margin: 0;
+.prose .inline-cta p {
+  margin: 0 0 var(--space-4);
   color: var(--color-ink);
-  font-size: 1.1875rem;
-  line-height: 1.45;
+  font-family: var(--font-sans);
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-.prose .inline-cta .label {
-  margin-bottom: var(--space-1);
-  font-size: 0.75rem;
-  line-height: 1.5;
+.prose .inline-cta .inline-cta__note {
+  margin: var(--space-3) 0 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .end-cta {
   margin: var(--space-8) 0 0;
   padding: var(--space-6) var(--space-5);
-  border: 1px solid var(--color-ink);
+  border: 2px solid var(--color-cta);
+  border-radius: var(--radius-1);
   background: var(--color-white);
-  text-align: center;
 }
 
 .end-cta h2 {
-  margin: var(--space-2) 0 var(--space-3);
+  margin: 0 0 var(--space-2);
   font-family: var(--font-display);
-  font-size: clamp(1.625rem, 4vw, 2rem);
+  font-size: clamp(2rem, 4.6vw, 2.5rem);
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.12;
+  text-align: center;
 }
 
-.end-cta p {
+.end-cta > p {
   margin: 0 0 var(--space-5);
   color: var(--color-ink-soft);
   font-family: var(--font-body);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.end-cta .cta-panel {
+  padding: 0;
+  border: 0;
 }
 
 .guide-about {
@@ -185,7 +264,7 @@
   margin: 0;
   color: #3e3a33;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.6;
 }
 
@@ -212,7 +291,7 @@
   padding: var(--space-3) 0;
   color: var(--color-ink);
   font-family: var(--font-heading);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   line-height: 1.4;
   text-decoration: none;
 }
@@ -229,20 +308,91 @@
 .more-guides a[aria-current='page']::after {
   content: ' (you are reading this)';
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
+}
+
+/* Bar that stays at the bottom of the screen between the first and last calls to action */
+.sticky-cta {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  background: var(--color-white);
+  border-top: 2px solid var(--color-cta);
+  box-shadow: 0 -6px 18px rgb(0 0 0 / 0.12);
+  transform: translateY(110%);
+  transition: transform 0.25s ease;
+}
+
+.sticky-cta[data-visible='true'] {
+  transform: translateY(0);
+}
+
+.sticky-cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: var(--width-wide);
+  margin-inline: auto;
+  padding: var(--space-3) var(--gutter);
+}
+
+.sticky-cta__text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sticky-cta .button-cta {
+  flex: 0 0 auto;
+  min-height: 3.25rem;
+  padding-block: 0.75rem;
+  font-size: 1.1875rem;
+}
+
+body.has-sticky-cta {
+  padding-bottom: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-cta {
+    transition: none;
+  }
 }
 
 @media (max-width: 40rem) {
+  .guide-head {
+    padding-block: var(--space-5) var(--space-4);
+  }
+
   .guide-head__dek {
-    font-size: 1.1875rem;
+    font-size: 1.3125rem;
+  }
+
+  .cta-panel {
+    padding: var(--space-4);
   }
 
   .prose .lead::first-letter {
-    font-size: 4.25rem;
+    font-size: 4.5rem;
   }
 
-  .inline-cta .button,
-  .end-cta .button {
+  .inline-cta .button-cta,
+  .cta-panel .button-cta {
     width: 100%;
   }
+
+  .sticky-cta__text {
+    display: none;
+  }
+
+  .sticky-cta .button-cta {
+    flex: 1 1 auto;
+  }
+}
+
+.end-cta > .label {
+  text-align: center;
 }

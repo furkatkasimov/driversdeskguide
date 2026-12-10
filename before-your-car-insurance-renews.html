@@ -24,6 +24,22 @@
           <p class="label label-accent">Renewals</p>
           <h1>Do This Before Your Car Insurance Renews. Thank Us Later</h1>
           <p class="guide-head__dek">Most drivers let their policy renew on autopilot. This simple checklist takes a few minutes and may lower your rate.</p>
+          <form class="cta-panel" action="%VITE_LEAD_FORM_URL%" method="get" data-lead-form data-sticky-start aria-labelledby="zip-top-title">
+            <input type="hidden" name="cuid" value="%VITE_LEAD_CUID%">
+            <input type="hidden" name="utm_source" value="%VITE_LEAD_UTM_SOURCE%">
+            <input type="hidden" name="utm_medium" value="%VITE_LEAD_UTM_MEDIUM%">
+            <input type="hidden" name="utm_campaign" value="advertorial3">
+            <p class="cta-panel__title" id="zip-top-title">Compare car insurance rates in your area</p>
+            <div class="cta-panel__row">
+              <div class="cta-panel__field">
+                <label for="zip-top">Your ZIP code</label>
+                <input id="zip-top" name="%VITE_LEAD_ZIP_PARAM%" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="zip-top-error zip-top-note" data-zip>
+              </div>
+              <button class="button-cta" type="submit">Compare Rates</button>
+            </div>
+            <p class="cta-panel__error" id="zip-top-error" data-zip-error hidden></p>
+            <p class="cta-panel__note" id="zip-top-note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
+          </form>
           <p class="byline">
             <span class="byline__author">By the InsureMatch.ai team</span>
             <span>Updated <time datetime="2026-12-10">December 2026</time></span>
@@ -71,11 +87,9 @@
           </ul>
           <p>Out-of-date details can mean you’re paying for a situation that no longer exists.</p>
           <aside class="inline-cta" aria-label="Compare rates">
-            <div class="inline-cta__text">
-              <p class="label label-accent">From InsureMatch.ai</p>
-              <p>See what you could pay for the coverage you have now.</p>
-            </div>
-            <a class="button" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial3" rel="sponsored" data-lead-link>See What You Could Pay →</a>
+            <p>See what you could pay for the coverage you have now.</p>
+            <a class="button-cta" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial3" rel="sponsored" data-lead-link>See What You Could Pay</a>
+            <p class="inline-cta__note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
           </aside>
           <h2>Step 4: Ask about discounts</h2>
           <p>Call or check online for discounts you may be missing. Common ones include safe driver, paid in full, autopay, paperless and multi-car.</p>
@@ -87,21 +101,42 @@
           <h2>Step 6: Switch without a gap, or stay with confidence</h2>
           <p>If you find a better price, set the new policy to start on or before the day the old one ends. Never cancel your current policy until the new one is active.</p>
           <p>If your current insurer still comes out ahead, great. You renew knowing you checked.</p>
+          <aside class="inline-cta" aria-label="Compare rates">
+            <p>Ready to check your rate?</p>
+            <a class="button-cta" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial3" rel="sponsored" data-lead-link>Compare Rates Now</a>
+            <p class="inline-cta__note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
+          </aside>
           <h2>Your renewal date is your best opportunity</h2>
           <p>You can switch insurers any time. But the weeks before renewal are the easiest moment to do it, because there’s nothing to cancel mid-term.</p>
           <p>A few minutes now could cover the next 6 to 12 months.</p>
           </div>
-          <section class="end-cta" aria-labelledby="end-cta-title">
+          <section class="end-cta" aria-labelledby="end-cta-title" data-sticky-stop>
             <p class="label label-accent">From InsureMatch.ai</p>
             <h2 id="end-cta-title">Compare car insurance rates in minutes</h2>
             <p>See quotes for the same coverage you have now.</p>
-            <a class="button" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial3" rel="sponsored" data-lead-link>Compare Rates Before You Renew →</a>
+            <form class="cta-panel" action="%VITE_LEAD_FORM_URL%" method="get" data-lead-form aria-labelledby="zip-end-title">
+            <input type="hidden" name="cuid" value="%VITE_LEAD_CUID%">
+            <input type="hidden" name="utm_source" value="%VITE_LEAD_UTM_SOURCE%">
+            <input type="hidden" name="utm_medium" value="%VITE_LEAD_UTM_MEDIUM%">
+            <input type="hidden" name="utm_campaign" value="advertorial3">
+            <p class="cta-panel__title" id="zip-end-title">Start with your ZIP code</p>
+            <div class="cta-panel__row">
+              <div class="cta-panel__field">
+                <label for="zip-end">Your ZIP code</label>
+                <input id="zip-end" name="%VITE_LEAD_ZIP_PARAM%" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="zip-end-error zip-end-note" data-zip>
+              </div>
+              <button class="button-cta" type="submit">Compare Rates Before You Renew</button>
+            </div>
+            <p class="cta-panel__error" id="zip-end-error" data-zip-error hidden></p>
+            <p class="cta-panel__note" id="zip-end-note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
+          </form>
           </section>
           <!-- @guide-about -->
           <!-- @more-guides -->
         </div>
       </article>
     </main>
+    <!-- @sticky-cta -->
     <!-- @footer -->
   </body>
 </html>

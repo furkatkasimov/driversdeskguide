@@ -24,6 +24,22 @@
           <p class="label label-accent">Shopping Smart</p>
           <h1>Drivers Who Do This One Thing Often Pay Less for Coverage</h1>
           <p class="guide-head__dek">No coupons and no new car. Just a habit most drivers talk themselves out of.</p>
+          <form class="cta-panel" action="%VITE_LEAD_FORM_URL%" method="get" data-lead-form data-sticky-start aria-labelledby="zip-top-title">
+            <input type="hidden" name="cuid" value="%VITE_LEAD_CUID%">
+            <input type="hidden" name="utm_source" value="%VITE_LEAD_UTM_SOURCE%">
+            <input type="hidden" name="utm_medium" value="%VITE_LEAD_UTM_MEDIUM%">
+            <input type="hidden" name="utm_campaign" value="advertorial4">
+            <p class="cta-panel__title" id="zip-top-title">Compare car insurance rates in your area</p>
+            <div class="cta-panel__row">
+              <div class="cta-panel__field">
+                <label for="zip-top">Your ZIP code</label>
+                <input id="zip-top" name="%VITE_LEAD_ZIP_PARAM%" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="zip-top-error zip-top-note" data-zip>
+              </div>
+              <button class="button-cta" type="submit">Compare Rates</button>
+            </div>
+            <p class="cta-panel__error" id="zip-top-error" data-zip-error hidden></p>
+            <p class="cta-panel__note" id="zip-top-note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
+          </form>
           <p class="byline">
             <span class="byline__author">By the InsureMatch.ai team</span>
             <span>Updated <time datetime="2026-12-10">December 2026</time></span>
@@ -59,11 +75,9 @@
           <p>They don’t. Each insurer uses its own formula. One might weigh your commute heavily. Another might reward a clean record more. Another might be pushing to win customers in your state.</p>
           <p>The result: the same driver with the same coverage can see quotes that are far apart.</p>
           <aside class="inline-cta" aria-label="Compare rates">
-            <div class="inline-cta__text">
-              <p class="label label-accent">From InsureMatch.ai</p>
-              <p>See what you could pay for the coverage you have now.</p>
-            </div>
-            <a class="button" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial4" rel="sponsored" data-lead-link>See Your Options Now →</a>
+            <p>See what you could pay for the coverage you have now.</p>
+            <a class="button-cta" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial4" rel="sponsored" data-lead-link>See Your Options Now</a>
+            <p class="inline-cta__note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
           </aside>
           <aside class="pull-quote" aria-label="Pull quote">
             <p>Drivers who check what other insurers charge are in a position to pay less.</p>
@@ -81,22 +95,43 @@
             <li>Cancel the old policy, effective the same day.</li>
           </ol>
           <p>If you paid ahead, insurers usually refund the unused part of your premium. Just don’t cancel your old policy before the new one starts, so you’re never uninsured.</p>
+          <aside class="inline-cta" aria-label="Compare rates">
+            <p>Ready to check your rate?</p>
+            <a class="button-cta" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial4" rel="sponsored" data-lead-link>Compare Rates Now</a>
+            <p class="inline-cta__note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
+          </aside>
           <h2>The habit that keeps paying off</h2>
           <p>Drivers who compare don’t have to switch every time. Sometimes they find their current rate is fair and stay put.</p>
           <p>But they always know. And when their rate jumps, they know exactly what to do about it.</p>
           <p>Make it a habit: check once a year, or every time your policy is about to renew.</p>
           </div>
-          <section class="end-cta" aria-labelledby="end-cta-title">
+          <section class="end-cta" aria-labelledby="end-cta-title" data-sticky-stop>
             <p class="label label-accent">From InsureMatch.ai</p>
             <h2 id="end-cta-title">Compare car insurance rates in minutes</h2>
             <p>See quotes for the same coverage you have now.</p>
-            <a class="button" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial4" rel="sponsored" data-lead-link>Compare Rates in Minutes →</a>
+            <form class="cta-panel" action="%VITE_LEAD_FORM_URL%" method="get" data-lead-form aria-labelledby="zip-end-title">
+            <input type="hidden" name="cuid" value="%VITE_LEAD_CUID%">
+            <input type="hidden" name="utm_source" value="%VITE_LEAD_UTM_SOURCE%">
+            <input type="hidden" name="utm_medium" value="%VITE_LEAD_UTM_MEDIUM%">
+            <input type="hidden" name="utm_campaign" value="advertorial4">
+            <p class="cta-panel__title" id="zip-end-title">Start with your ZIP code</p>
+            <div class="cta-panel__row">
+              <div class="cta-panel__field">
+                <label for="zip-end">Your ZIP code</label>
+                <input id="zip-end" name="%VITE_LEAD_ZIP_PARAM%" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="zip-end-error zip-end-note" data-zip>
+              </div>
+              <button class="button-cta" type="submit">Compare Rates in Minutes</button>
+            </div>
+            <p class="cta-panel__error" id="zip-end-error" data-zip-error hidden></p>
+            <p class="cta-panel__note" id="zip-end-note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
+          </form>
           </section>
           <!-- @guide-about -->
           <!-- @more-guides -->
         </div>
       </article>
     </main>
+    <!-- @sticky-cta -->
     <!-- @footer -->
   </body>
 </html>

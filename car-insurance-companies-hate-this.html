@@ -24,6 +24,22 @@
           <p class="label label-accent">Renewals</p>
           <h1>Car Insurance Companies Hate When Drivers Do This</h1>
           <p class="guide-head__dek">It takes about 5 minutes, and it’s the one habit that keeps your rate from quietly creeping up.</p>
+          <form class="cta-panel" action="%VITE_LEAD_FORM_URL%" method="get" data-lead-form data-sticky-start aria-labelledby="zip-top-title">
+            <input type="hidden" name="cuid" value="%VITE_LEAD_CUID%">
+            <input type="hidden" name="utm_source" value="%VITE_LEAD_UTM_SOURCE%">
+            <input type="hidden" name="utm_medium" value="%VITE_LEAD_UTM_MEDIUM%">
+            <input type="hidden" name="utm_campaign" value="advertorial1">
+            <p class="cta-panel__title" id="zip-top-title">Compare car insurance rates in your area</p>
+            <div class="cta-panel__row">
+              <div class="cta-panel__field">
+                <label for="zip-top">Your ZIP code</label>
+                <input id="zip-top" name="%VITE_LEAD_ZIP_PARAM%" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="zip-top-error zip-top-note" data-zip>
+              </div>
+              <button class="button-cta" type="submit">Compare Rates</button>
+            </div>
+            <p class="cta-panel__error" id="zip-top-error" data-zip-error hidden></p>
+            <p class="cta-panel__note" id="zip-top-note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
+          </form>
           <p class="byline">
             <span class="byline__author">By the InsureMatch.ai team</span>
             <span>Updated <time datetime="2026-12-10">December 2026</time></span>
@@ -67,11 +83,9 @@
           <p>Every insurer uses its own formula. One company might weigh your commute heavily. Another might reward a clean record more. Another might be trying to win new customers in your state this year.</p>
           <p>So the same driver, with the same car and the same coverage, can get quotes that are far apart. The only way to find out where you land is to compare.</p>
           <aside class="inline-cta" aria-label="Compare rates">
-            <div class="inline-cta__text">
-              <p class="label label-accent">From InsureMatch.ai</p>
-              <p>See what you could pay for the coverage you have now.</p>
-            </div>
-            <a class="button" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial1" rel="sponsored" data-lead-link>Compare Rates Now →</a>
+            <p>See what you could pay for the coverage you have now.</p>
+            <a class="button-cta" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial1" rel="sponsored" data-lead-link>Compare Rates Now</a>
+            <p class="inline-cta__note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
           </aside>
           <h2>What "doing this" actually looks like</h2>
           <p>You don’t need to call around or sit on hold. Here’s the whole process:</p>
@@ -85,20 +99,41 @@
           <h2>The best time to check is before you renew</h2>
           <p>Your renewal notice usually arrives a few weeks before the new term starts. That’s your window.</p>
           <p>Already renewed? It’s still worth a look. You can change insurers at any time.</p>
+          <aside class="inline-cta" aria-label="Compare rates">
+            <p>Ready to check your rate?</p>
+            <a class="button-cta" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial1" rel="sponsored" data-lead-link>Compare Rates Now</a>
+            <p class="inline-cta__note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
+          </aside>
           <h2>Take 5 minutes today</h2>
           <p>Insurance companies do well when drivers don’t check. Checking costs you a few minutes.</p>
           </div>
-          <section class="end-cta" aria-labelledby="end-cta-title">
+          <section class="end-cta" aria-labelledby="end-cta-title" data-sticky-stop>
             <p class="label label-accent">From InsureMatch.ai</p>
             <h2 id="end-cta-title">Compare car insurance rates in minutes</h2>
             <p>See quotes for the same coverage you have now.</p>
-            <a class="button" href="%VITE_LEAD_FORM_URL%?cuid=%VITE_LEAD_CUID%&amp;utm_source=%VITE_LEAD_UTM_SOURCE%&amp;utm_medium=%VITE_LEAD_UTM_MEDIUM%&amp;utm_campaign=advertorial1" rel="sponsored" data-lead-link>See Rates in Your Area →</a>
+            <form class="cta-panel" action="%VITE_LEAD_FORM_URL%" method="get" data-lead-form aria-labelledby="zip-end-title">
+            <input type="hidden" name="cuid" value="%VITE_LEAD_CUID%">
+            <input type="hidden" name="utm_source" value="%VITE_LEAD_UTM_SOURCE%">
+            <input type="hidden" name="utm_medium" value="%VITE_LEAD_UTM_MEDIUM%">
+            <input type="hidden" name="utm_campaign" value="advertorial1">
+            <p class="cta-panel__title" id="zip-end-title">Start with your ZIP code</p>
+            <div class="cta-panel__row">
+              <div class="cta-panel__field">
+                <label for="zip-end">Your ZIP code</label>
+                <input id="zip-end" name="%VITE_LEAD_ZIP_PARAM%" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required aria-describedby="zip-end-error zip-end-note" data-zip>
+              </div>
+              <button class="button-cta" type="submit">See Rates in Your Area</button>
+            </div>
+            <p class="cta-panel__error" id="zip-end-error" data-zip-error hidden></p>
+            <p class="cta-panel__note" id="zip-end-note">Takes a few minutes. You’ll continue on InsureMatch.ai.</p>
+          </form>
           </section>
           <!-- @guide-about -->
           <!-- @more-guides -->
         </div>
       </article>
     </main>
+    <!-- @sticky-cta -->
     <!-- @footer -->
   </body>
 </html>

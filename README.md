@@ -52,6 +52,17 @@ How the link is built (`src/lead-link/lead-link.ts`):
 - **Kept for the visit:** parameters are saved in `sessionStorage`, so a visitor who lands on `/?clickid=abc` and then opens a guide still carries `clickid=abc`. A parameter in the current address replaces an earlier value with the same name.
 - **Without JavaScript:** the button’s `href` in the HTML already holds the four fixed parameters, so it still works; only the visitor parameters are lost.
 
+### Calls to action on each guide
+
+Each guide has five ways to reach the form, all in the green call-to-action style (`.button-cta`, the only green element on the site):
+
+1. **ZIP code panel** under the headline, visible without scrolling on phones and desktops (`form[data-lead-form]`).
+2. **Two inline boxes** in the article: one where the article file places it, and one before the last section.
+3. **ZIP code panel** at the end of the article.
+4. **Sticky bar** at the bottom of the screen (`src/partials/sticky-cta.html`, `src/sticky-cta/sticky-cta.ts`). It appears once the first ZIP panel scrolls out of view and hides when the end panel comes into view.
+
+The ZIP code forms send the visitor to the same address as the buttons, plus the ZIP code in the parameter named by `VITE_LEAD_ZIP_PARAM` (for example `&zip=30301`). They accept 5 digits only. Without JavaScript they still work as a normal GET form with hidden `cuid` and `utm_*` fields. **Confirm with InsureMatch.ai that its form reads the ZIP code from this parameter**, and change `VITE_LEAD_ZIP_PARAM` if it uses another name.
+
 To make any other link a lead link, give it `data-lead-link` (and `data-campaign="..."` if the page’s campaign doesn’t apply).
 
 ## Run it
@@ -82,6 +93,7 @@ Values the browser needs are read from `import.meta.env` (typed in `src/env.d.ts
 | `VITE_LEAD_CUID` | `b0985f2e-d0a9-4829-bcc3-41ed96a1e45f` | `b0985f2e-d0a9-4829-bcc3-41ed96a1e45f` | `cuid` on every lead link |
 | `VITE_LEAD_UTM_SOURCE` | `liveintent` | `liveintent` | `utm_source` on every lead link |
 | `VITE_LEAD_UTM_MEDIUM` | `cpc` | `cpc` | `utm_medium` on every lead link |
+| `VITE_LEAD_ZIP_PARAM` | `zip` | `zip` | Parameter name for the ZIP code from the ZIP forms |
 | `VITE_CONTACT_ENDPOINT` | empty | empty (set before launch) | Contact form submit address |
 
 ### Contact form endpoint
@@ -111,7 +123,8 @@ index.html, <page-name>.html, 404.html   one file per page, served at /<page-nam
 legal/*.md                               legal text, rendered at build time
 src/<entry>.ts                           entry scripts (home, guide, info, contact, legal)
 src/site/site.ts                         shared start-up: current-page links, footer year, visit parameters
-src/lead-link/lead-link.ts               lead form links and visitor parameters
+src/lead-link/lead-link.ts               lead form links, ZIP code forms and visitor parameters
+src/sticky-cta/sticky-cta.ts             bottom call-to-action bar on guides
 src/contact-form/contact-form.ts         contact form validation and submission
 src/styles/base.css                      design tokens (:root), header, footer, buttons, typography
 src/styles/<page>.css                    page styles, imported from the entry script
@@ -135,6 +148,7 @@ vite.config.ts, vite-plugin-site.ts, wrangler.jsonc, tsconfig.json
 | `<!-- @ad-notice -->` | `src/partials/ad-notice.html` (the “Advertisement” bar on guides) |
 | `<!-- @guide-about -->` | `src/partials/guide-about.html` (the “About this guide” box) |
 | `<!-- @more-guides -->` | `src/partials/more-guides.html` (links to all six guides) |
+| `<!-- @sticky-cta -->` | `src/partials/sticky-cta.html` (bottom call-to-action bar on guides) |
 | `<!-- @legal name -->` | `legal/name.md`, rendered with `marked` |
 
 All legal pages use Markdown. Partials can use `%VITE_*%` values.
@@ -146,7 +160,7 @@ All legal pages use Markdown. Partials can use `%VITE_*%` values.
 3. Give it an entry script: reuse one (`src/info.ts`, `src/guide.ts`, `src/legal.ts`) or create `src/<page-name>.ts` that imports `./styles/base.css`, its own `./styles/<page-name>.css` and calls `initSite()`. Load it with `<script type="module" src="/src/<page-name>.ts"></script>`.
 4. Link to it from the header, the footer or another page, using a clean root-relative URL with no `.html` (`href="/<page-name>"`). No page may be left without a link.
 5. Add it to `public/sitemap.xml` and to the page table in this README.
-6. For a new guide: copy a guide page, set a new `data-campaign` on `<body>` and in the buttons’ fallback `href`, add it to `src/partials/more-guides.html`, the footer and the landing page, and put its 2400 × 1256 image in `assets-source/` before running `pnpm images`.
+6. For a new guide: copy a guide page, set a new `data-campaign` on `<body>`, in the buttons’ fallback `href` and in the ZIP forms’ hidden `utm_campaign` field, add it to `src/partials/more-guides.html`, the footer and the landing page, and put its 2400 × 1256 image in `assets-source/` before running `pnpm images`.
 
 ## Before launch
 

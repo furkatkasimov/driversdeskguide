@@ -79,3 +79,49 @@ export function initLeadLinks(root: ParentNode = document): void {
     }
   }
 }
+
+function showZipError(form: HTMLFormElement, input: HTMLInputElement, message: string): void {
+  const error = form.querySelector<HTMLElement>('[data-zip-error]');
+  input.setAttribute('aria-invalid', message ? 'true' : 'false');
+  if (error) {
+    error.textContent = message;
+    error.hidden = message === '';
+  }
+}
+
+/**
+ * ZIP code forms (<form data-lead-form>). Without JavaScript they submit as a
+ * normal GET form with hidden cuid/utm_* fields. With JavaScript they check the
+ * ZIP code and send the visitor to the same address as the lead links, with
+ * the visitor's parameters and the ZIP code added.
+ */
+export function initLeadForms(root: ParentNode = document): void {
+  const forms = root.querySelectorAll<HTMLFormElement>('form[data-lead-form]');
+  for (const form of forms) {
+    const input = form.querySelector<HTMLInputElement>('input[data-zip]');
+    if (!input) {
+      continue;
+    }
+    form.noValidate = true;
+    input.addEventListener('input', () => {
+      input.value = input.value.replace(/\D/g, '').slice(0, 5);
+      if (input.getAttribute('aria-invalid') === 'true' && /^\d{5}$/.test(input.value)) {
+        showZipError(form, input, '');
+      }
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const zip = input.value.trim();
+      if (!/^\d{5}$/.test(zip)) {
+        showZipError(form, input, 'Please enter your 5-digit ZIP code.');
+        input.focus();
+        return;
+      }
+      showZipError(form, input, '');
+      const campaign = form.dataset.campaign ?? document.body.dataset.campaign ?? '';
+      const url = new URL(buildLeadUrl(campaign, captureVisitParams()));
+      url.searchParams.set(import.meta.env.VITE_LEAD_ZIP_PARAM, zip);
+      window.location.assign(url.toString());
+    });
+  }
+}
