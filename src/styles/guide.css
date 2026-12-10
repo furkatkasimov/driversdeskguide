@@ -48,19 +48,23 @@
   text-transform: uppercase;
 }
 
-/* ZIP code panel: the first call to action, right under the headline */
+/* First call to action, right under the headline */
 .cta-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
   max-width: 40rem;
   margin: 0 auto;
   padding: var(--space-5);
   background: var(--color-white);
   border: 2px solid var(--color-cta);
   border-radius: var(--radius-1);
-  text-align: left;
+  text-align: center;
 }
 
 .cta-panel__title {
-  margin: 0 0 var(--space-3);
+  margin: 0;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1.375rem;
@@ -68,59 +72,15 @@
   line-height: 1.25;
 }
 
-.cta-panel__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.cta-panel__field {
-  flex: 1 1 11rem;
-  display: grid;
-  gap: var(--space-1);
-}
-
-.cta-panel__field label {
-  font-size: 0.9375rem;
-  font-weight: 700;
-}
-
-.cta-panel__field input {
+.cta-panel .button-cta {
   width: 100%;
-  min-height: 3.75rem;
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--color-rule-strong);
-  border-radius: var(--radius-1);
-  background: var(--color-white);
-  color: var(--color-ink);
-  font: inherit;
-  font-size: 1.375rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-
-.cta-panel__field input:focus-visible {
-  border-color: var(--color-cta);
-}
-
-.cta-panel__field input[aria-invalid='true'] {
-  border-color: var(--color-accent);
-}
-
-.cta-panel__row .button-cta {
-  flex: 1 1 14rem;
-  align-self: end;
-}
-
-.cta-panel__error {
-  margin: var(--space-2) 0 0;
-  color: var(--color-accent);
-  font-size: 1rem;
-  font-weight: 600;
+  max-width: 26rem;
+  min-height: 4rem;
+  font-size: 1.4375rem;
 }
 
 .cta-panel__note {
-  margin: var(--space-3) 0 0;
+  margin: 0;
   color: var(--color-muted);
   font-size: 0.9375rem;
 }
@@ -248,6 +208,7 @@
 .end-cta .cta-panel {
   padding: 0;
   border: 0;
+  background: transparent;
 }
 
 .guide-about {
@@ -379,8 +340,7 @@ body.has-sticky-cta {
     font-size: 4.5rem;
   }
 
-  .inline-cta .button-cta,
-  .cta-panel .button-cta {
+  .inline-cta .button-cta {
     width: 100%;
   }
 
