@@ -1,6 +1,6 @@
 # The Driver’s Desk (driversdeskguide.com)
 
-A static marketing site of plain-English car insurance guides, published by InsureMatch.ai. Six advertorial guides each link to the InsureMatch.ai lead capture form, with supporting pages (How It Works, About Us, FAQ) and legal pages (Advertising Disclosure, Terms of Use, Privacy Policy).
+A static marketing site of plain-English car insurance guides, published by InsureMatch.ai and operated by Prime Intent LLC. Six advertorial guides each link to the InsureMatch.ai lead capture form, with supporting pages (How It Works, About Us, FAQ) and legal pages (Advertising Disclosure, Terms of Use, Privacy Policy).
 
 Built with Vite 8, plain HTML, hand-written CSS and TypeScript. Deployed to Cloudflare Workers as static assets. There is no server code.
 
@@ -140,14 +140,7 @@ All legal pages use Markdown. Partials can use `%VITE_*%` values.
 
 ## Before launch
 
-The site is operated by Prime Intent LLC. Fill in these placeholders (search the project for the bracketed text):
-
-| Placeholder | Where | What to enter |
-|---|---|---|
-| `[STATE]` | `legal/terms-of-use.md` (Governing law) | The state whose law governs the terms |
-| `[CONTACT EMAIL]` | `legal/privacy-policy.md`, `legal/terms-of-use.md`, `legal/advertising-disclosure.md`, `about-us.html`, `faq.html` | The public email address for questions and privacy requests |
-
-Also:
+The site is operated and paid for by Prime Intent LLC, which owns and operates InsureMatch.ai. Contact email: support@insurematch.ai. Governing law: Wyoming. Legal pages are dated December 10, 2026 (launch date).
 
 - Have the legal pages and the advertising disclosure reviewed by a lawyer.
 - Analytics, tag managers and tracking pixels are added after handover. Update the privacy policy when they are.

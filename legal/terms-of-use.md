@@ -2,7 +2,7 @@ Last updated: December 10, 2026
 
 ## Who we are
 
-These terms apply to driversdeskguide.com (“The Driver’s Desk”, the “site”), which is operated by Prime Intent LLC (“we”, “us”). By using the site, you agree to these terms. If you don’t agree, please don’t use the site.
+These terms apply to driversdeskguide.com (“The Driver’s Desk”, the “site”), which is operated by Prime Intent LLC (“we”, “us”). Prime Intent LLC also owns and operates InsureMatch.ai. By using the site, you agree to these terms. If you don’t agree, please don’t use the site.
 
 ## What the site is
 
@@ -40,8 +40,8 @@ We may update these terms from time to time. The date at the top of this page sh
 
 ## Governing law
 
-These terms are governed by the laws of [STATE], without regard to its conflict-of-law rules.
+These terms are governed by the laws of the State of Wyoming, without regard to its conflict-of-law rules.
 
 ## Contact
 
-Questions about these terms? Email us at [CONTACT EMAIL].
+Questions about these terms? Email us at [support@insurematch.ai](mailto:support@insurematch.ai).

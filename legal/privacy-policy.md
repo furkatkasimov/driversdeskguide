@@ -2,11 +2,11 @@ Last updated: December 10, 2026
 
 ## Who we are
 
-This policy explains how driversdeskguide.com (“The Driver’s Desk”, the “site”), operated by Prime Intent LLC (“we”, “us”), handles information. It covers this site only.
+This policy explains how driversdeskguide.com (“The Driver’s Desk”, the “site”), operated by Prime Intent LLC (“we”, “us”), handles information. Prime Intent LLC also owns and operates InsureMatch.ai. It covers this site only.
 
 ## Information you give us
 
-This site doesn’t have forms and doesn’t ask you for personal information. If you email us at [CONTACT EMAIL], we use your email address and message only to reply to you, and we keep them only as long as we need them for that purpose or as the law requires. We don’t sell this information.
+This site doesn’t have forms and doesn’t ask you for personal information. If you email us at [support@insurematch.ai](mailto:support@insurematch.ai), we use your email address and message only to reply to you, and we keep them only as long as we need them for that purpose or as the law requires. We don’t sell this information.
 
 ## Information collected automatically
 
@@ -33,7 +33,7 @@ We share personal information only with service providers who help us run the si
 
 ## Your choices and rights
 
-Depending on where you live, you may have the right to ask what personal information we hold about you, to correct it or to delete it. To make a request, email us at [CONTACT EMAIL]. We may need to confirm your identity before we act on a request.
+Depending on where you live, you may have the right to ask what personal information we hold about you, to correct it or to delete it. To make a request, email us at [support@insurematch.ai](mailto:support@insurematch.ai). We may need to confirm your identity before we act on a request.
 
 ## Children
 
@@ -45,4 +45,4 @@ We may update this policy from time to time. The date at the top of this page sh
 
 ## Contact
 
-Questions about this policy? Email us at [CONTACT EMAIL].
+Questions about this policy? Email us at [support@insurematch.ai](mailto:support@insurematch.ai).
